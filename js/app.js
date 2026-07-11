@@ -18,17 +18,19 @@ const App = (() => {
   let _param       = null;
 
   const NAV = {
-    admin:       ['dashboard','servicios','miembros','reportes'],
+    admin:       ['dashboard','servicios','miembros','usuarios','reportes'],
     organizador: ['dashboard','servicios','miembros','reportes'],
     multimedia:  ['dashboard','servicios'],
     servidor:    ['dashboard','mis-asignaciones'],
+    miembro:     ['dashboard','mis-asignaciones'],
   };
 
   const NAV_LABELS = {
-    dashboard:        { icon: '🏠', label: 'Inicio' },
-    servicios:        { icon: '📅', label: 'Servicios' },
-    miembros:         { icon: '👥', label: 'Miembros' },
-    reportes:         { icon: '📊', label: 'Reportes' },
+    dashboard:          { icon: '🏠', label: 'Inicio' },
+    servicios:          { icon: '📅', label: 'Servicios' },
+    miembros:           { icon: '👥', label: 'Miembros' },
+    usuarios:           { icon: '🔑', label: 'Usuarios' },
+    reportes:           { icon: '📊', label: 'Reportes' },
     'mis-asignaciones': { icon: '🎯', label: 'Mis asignaciones' },
   };
 
@@ -75,6 +77,8 @@ const App = (() => {
           html = await ItinerarioView.render(); break;
         case 'miembros':
           html = await MiembrosView.render(); break;
+        case 'usuarios':
+          html = await UsuariosView.render(); break;
         case 'mis-asignaciones':
           html = await MisAsignacionesView.render(); break;
         case 'reportes':

@@ -77,6 +77,7 @@ const MiembrosView = (() => {
               <div class="col">
                 <label class="form-label">Rol en la app</label>
                 <select id="mRol" class="form-select">
+                  <option value="miembro">Miembro (base)</option>
                   <option value="servidor">Servidor</option>
                   <option value="multimedia">Multimedia</option>
                   <option value="organizador">Organizador</option>
@@ -97,7 +98,7 @@ const MiembrosView = (() => {
   function prepararNuevo() {
     ['mId','mNombre','mEmail','mTelefono','mGrupos','mNotas','mPassword'].forEach(id =>
       document.getElementById(id).value = '');
-    document.getElementById('mRol').value = 'servidor';
+    document.getElementById('mRol').value = 'miembro';
     document.getElementById('modalMiembroTitulo').textContent = 'Nuevo miembro';
     document.getElementById('mError').classList.add('d-none');
   }
