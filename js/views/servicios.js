@@ -20,7 +20,7 @@ const ServiciosView = (() => {
                    'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
     const filas = servicios.map(s => {
-      const fecha = new Date(s.fecha).toLocaleDateString('es-PE', {weekday:'long',day:'numeric',month:'long'});
+      const fecha = parseDate(s.fecha).toLocaleDateString('es-PE', {weekday:'long',day:'numeric',month:'long'});
       const badge = s.estado === 'publicado'
         ? '<span class="badge bg-success">Publicado</span>'
         : '<span class="badge bg-warning text-dark">Borrador</span>';

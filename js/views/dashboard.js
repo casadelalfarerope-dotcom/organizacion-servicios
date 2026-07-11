@@ -15,7 +15,7 @@ const DashboardView = (() => {
     try {
       const servicios = await API.call('getServiciosPorMes', { anio, mes });
       const proximos  = servicios
-        .filter(s => new Date(s.fecha) >= hoy)
+        .filter(s => parseDate(s.fecha) >= hoy)
         .slice(0, 3);
 
       if (Auth.hasRole('admin', 'organizador')) {
@@ -43,7 +43,7 @@ const DashboardView = (() => {
       }
 
       const tarjetas = proximos.map(s => {
-        const fecha = new Date(s.fecha).toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' });
+        const fecha = parseDate(s.fecha).toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' });
         const badge = s.estado === 'publicado'
           ? '<span class="badge bg-success">Publicado</span>'
           : '<span class="badge bg-warning text-dark">Borrador</span>';
@@ -73,11 +73,11 @@ const DashboardView = (() => {
         const mis = await API.call('getMisAsignaciones');
         const hoyTs = hoy.getTime();
         const proximas = mis
-          .filter(a => a.servicio && new Date(a.servicio.fecha).getTime() >= hoyTs)
+          .filter(a => a.servicio && parseDate(a.servicio.fecha).getTime() >= hoyTs)
           .slice(0, 5);
 
         const filas = proximas.map(a => {
-          const fecha = new Date(a.servicio.fecha).toLocaleDateString('es-PE', {day:'numeric',month:'short'});
+          const fecha = parseDate(a.servicio.fecha).toLocaleDateString('es-PE', {day:'numeric',month:'short'});
           const badge = a.confirmado === 'confirmado' ? 'bg-success'
                        : a.confirmado === 'rechazado' ? 'bg-danger' : 'bg-warning text-dark';
           return `<tr>

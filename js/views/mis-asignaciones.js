@@ -13,12 +13,12 @@ const MisAsignacionesView = (() => {
     }
 
     const hoy     = new Date();
-    const proximas = asignaciones.filter(a => a.servicio && new Date(a.servicio.fecha) >= hoy);
-    const pasadas  = asignaciones.filter(a => a.servicio && new Date(a.servicio.fecha) <  hoy);
+    const proximas = asignaciones.filter(a => a.servicio && parseDate(a.servicio.fecha) >= hoy);
+    const pasadas  = asignaciones.filter(a => a.servicio && parseDate(a.servicio.fecha) <  hoy);
 
     function tarjeta(a) {
       const srv   = a.servicio;
-      const fecha = new Date(srv.fecha).toLocaleDateString('es-PE', {
+      const fecha = parseDate(srv.fecha).toLocaleDateString('es-PE', {
         weekday:'long', day:'numeric', month:'long', year:'numeric'
       });
       const conf  = a.confirmado;
@@ -26,7 +26,7 @@ const MisAsignacionesView = (() => {
                        : conf === 'rechazado' ? '<span class="badge bg-danger">No asistiré ❌</span>'
                        : '<span class="badge bg-warning text-dark">Pendiente ⏳</span>';
 
-      const diasRestantes = Math.ceil((new Date(srv.fecha) - hoy) / (1000 * 3600 * 24));
+      const diasRestantes = Math.ceil((parseDate(srv.fecha) - hoy) / (1000 * 3600 * 24));
       const puedoConfirmar = diasRestantes >= 1;
 
       const formConfirmar = conf === 'pendiente' && puedoConfirmar ? `
